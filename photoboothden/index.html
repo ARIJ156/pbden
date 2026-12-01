@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danella 21th — Pixel Photobooth</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+  <div id="screen-start" class="screen active">
+    <div class="panel">
+      <div class="stage-label">STAGE 21 — LEVEL UP</div>
+      <div class="title-main">DANELLA<br>21th</div>
+      <div class="title-sub">Pixel Party Photobooth</div>
+
+      <div class="dots">
+        <div class="dot pink"></div>
+        <div class="dot cyan"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+      </div>
+
+      <button class="btn btn-pink" id="btnStart">▶ PRESS START</button>
+
+      <p class="hint">
+        Ambil 3 foto, review tiap hasil, lalu unduh dengan twibbon!
+      </p>
+    </div>
+  </div>
+
+
+  <div id="screen-shot" class="screen">
+    <div class="panel">
+
+      <div class="shot-header">
+        <span id="shotLabel">SHOT 1/3</span>
+        <span class="hearts" id="shotHearts">♥ ♥ ♥</span>
+      </div>
+
+      <div class="preview-box" id="previewBox">
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+
+        <video id="cameraVideo" autoplay playsinline muted></video>
+
+        <img id="previewImg" alt="" style="display:none;" />
+
+        <div class="placeholder" id="previewPlaceholder">
+          MENYIAPKAN KAMERA...
+        </div>
+      </div>
+
+      <p class="cam-msg" id="camMsg">
+        Izinkan akses kamera atau upload foto.
+      </p>
+
+      <div class="shot-actions">
+
+        <button
+          class="btn btn-pink"
+          id="btnCapture"
+          style="display:none;"
+        >
+          📸 AMBIL FOTO
+        </button>
+
+        <label class="upload-label" for="fileInput">
+          UPLOAD FOTO SEBAGAI GANTI
+        </label>
+
+        <input
+          type="file"
+          id="fileInput"
+          accept="image/*"
+        />
+
+      </div>
+    </div>
+  </div>
+
+  <div id="screen-review" class="screen">
+    <div class="panel">
+
+      <div class="review-header">
+        <span id="reviewLabel">REVIEW SHOT 1</span>
+        <span class="stars">★ ★ ★</span>
+      </div>
+
+      <div class="review-img-wrap" id="reviewWrap">
+        <img id="reviewImg" alt="Review" />
+      </div>
+
+      <p class="review-q">
+        Suka hasilnya?
+      </p>
+
+      <div class="btn-row">
+        <button
+          class="btn btn-cyan"
+          id="btnUlangi"
+        >
+          ↺ ULANGI
+        </button>
+
+        <button
+          class="btn btn-pink"
+          id="btnSimpan"
+        >
+          ✓ SIMPAN
+        </button>
+      </div>
+
+      <div
+        class="console-controls"
+        id="consoleControls"
+        style="display:none;"
+      >
+
+        <div class="zoom-control">
+
+          <button
+            type="button"
+            class="zoom-button"
+            id="btnZoomIn"
+            aria-label="Zoom In"
+          >
+            +
+          </button>
+
+          <button
+            type="button"
+            class="zoom-button"
+            id="btnZoomOut"
+            aria-label="Zoom Out"
+          >
+            −
+          </button>
+
+          <div class="control-label">
+            ZOOM
+          </div>
+
+        </div>
+
+        <div class="dpad-control">
+
+          <div class="dpad">
+
+            <button
+              type="button"
+              class="dpad-btn dpad-up"
+              id="btnPanUp"
+              aria-label="Geser Atas"
+            >
+              ▲
+            </button>
+
+            <button
+              type="button"
+              class="dpad-btn dpad-left"
+              id="btnPanLeft"
+              aria-label="Geser Kiri"
+            >
+              ◀
+            </button>
+
+            <div class="dpad-center"></div>
+
+            <button
+              type="button"
+              class="dpad-btn dpad-right"
+              id="btnPanRight"
+              aria-label="Geser Kanan"
+            >
+              ▶
+            </button>
+
+            <button
+              type="button"
+              class="dpad-btn dpad-down"
+              id="btnPanDown"
+              aria-label="Geser Bawah"
+            >
+              ▼
+            </button>
+
+          </div>
+
+          <div class="control-label">
+            MOVE
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+    </div>
+  </div>
+
+
+  <div id="screen-final" class="screen">
+    <div
+      class="panel"
+      style="max-width:420px;"
+    >
+
+      <div class="strip-container">
+        <canvas id="resultCanvas"></canvas>
+      </div>
+
+      <div class="final-btns">
+
+        <button
+          class="btn btn-cyan"
+          id="btnFotoLagi"
+        >
+          ↺ FOTO LAGI
+        </button>
+
+        <button
+          class="btn btn-pink"
+          id="btnUnduh"
+        >
+          ↓ UNDUH FOTO
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <div
+    class="overlay"
+    id="overlay"
+  >
+    MENYUSUN TWIBBON...
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
